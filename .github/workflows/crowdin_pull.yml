@@ -46,7 +46,6 @@ jobs:
           ref: crowdin
           fetch-depth: 0
           clean: true
-          persist-credentials: false
 
       - name: Cache Gradle
         uses: burrunan/gradle-cache-action@v3
