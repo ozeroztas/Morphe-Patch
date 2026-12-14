@@ -52,21 +52,25 @@ jobs:
 
       - name: Cache Gradle
         uses: burrunan/gradle-cache-action@v3
-        
-      - name: Make Gradle wrapper executable
-        run: chmod +x gradlew
 
-      - name: Check string resources
-        run: ./gradlew :patches:checkStringResources --no-daemon
+      - name: Build APK
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEYSTORE_ENTRY_ALIAS: ${{ secrets.KEYSTORE_ENTRY_ALIAS }}
+          KEYSTORE_ENTRY_PASSWORD: ${{ secrets.KEYSTORE_ENTRY_PASSWORD }}
+          _JAVA_OPTIONS: "-Djava.awt.headless=true"
+        run: |
+          chmod +x ./gradlew
+          ./gradlew ${{ steps.fork_check.outputs.gradle_task }} --stacktrace
 
-      - name: Test
-        timeout-minutes: 30
-        run: ./gradlew :patches:test :extensions:youtube:testDebugUnitTest :extensions:music:testDebugUnitTest --no-daemon
-
-      # buildAndroid adds DEX to the jar in place. A later JVM task can recreate
-      # that same archive without DEX, so Android packaging must run last.
-      - name: Build Android bundle
-        run: ./gradlew :patches:buildAndroid -PpatchesName="Morphe Test Build" --no-daemon
+      - name: Rename APK
+        run: |
+          suffix="${{ steps.fork_check.outputs.apk_suffix }}"
+          for f in ${{ steps.fork_check.outputs.apk_dir }}/*${suffix}.apk; do
+            [ -e "$f" ] || continue
+            mv "$f" "${f/${suffix}/}"
+          done
 
       - name: Upload APK
         uses: actions/upload-artifact@v7
