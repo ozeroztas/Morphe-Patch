@@ -1,6 +1,6 @@
 {
-  "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
-  "version": "2.7.0",
+  "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
+  "version": "1.1.0",
   "patches": [
     {
       "name": "A-B loop",
@@ -7112,7 +7112,7 @@
     },
     {
       "name": "Force animations",
-      "description": "Adds an option to always turn on or off the app animations that YouTube can turn off, such as the player transitions, to animate the floating menus and the cursor of the search bar, and to move the seekbar progress continuously while the video plays.",
+      "description": "Adds an option to always turn on or off the app animations that YouTube can turn off, such as the player transitions.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -7129,28 +7129,28 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "21.50.524",
+              "version": "21.47.483",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "21.49.128",
+              "version": "21.46.522",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "21.47.485",
+              "version": "21.45.82",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "21.35.448",
+              "version": "21.30.216",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
@@ -7165,6 +7165,13 @@
             },
             {
               "version": "21.23.492",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            },
+            {
+              "version": "20.51.39",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 28,
