@@ -64,13 +64,18 @@ jobs:
           chmod +x ./gradlew
           ./gradlew ${{ steps.fork_check.outputs.gradle_task }} --stacktrace
 
-      - name: Rename APK
-        run: |
-          suffix="${{ steps.fork_check.outputs.apk_suffix }}"
-          for f in ${{ steps.fork_check.outputs.apk_dir }}/*${suffix}.apk; do
-            [ -e "$f" ] || continue
-            mv "$f" "${f/${suffix}/}"
-          done
+      - name: Test
+        timeout-minutes: 30
+        run: >
+          ./gradlew
+          :patches:test
+          :extensions:shared:library:testDebugUnitTest
+          :extensions:shared-youtube:library:testDebugUnitTest
+          :extensions:assistant:library:testDebugUnitTest
+          :extensions:reddit:testDebugUnitTest
+          :extensions:youtube:testDebugUnitTest
+          :extensions:music:testDebugUnitTest
+          --no-daemon
 
       - name: Upload APK
         uses: actions/upload-artifact@v7
